@@ -1,81 +1,29 @@
-# Agent Guidelines for al-folio
+# Agent instructions for Cenwei Zhang's website
 
-A simple, clean, and responsive Jekyll theme for academics.
+This is Cenwei Zhang's personal academic website, built with Jekyll and al-folio. The main navigation contains About, Blog, Publications, and CV. Projects has a prepared page and collection for future use.
 
-## Quick Links by Role
+Use [README.md](README.md) for the content map and local preview commands. Use [.github/copilot-instructions.md](.github/copilot-instructions.md) for shared implementation guidance and [.github/GIT_WORKFLOW.md](.github/GIT_WORKFLOW.md) for Git conventions.
 
-- **Are you a coding agent?** → Read [`.github/copilot-instructions.md`](.github/copilot-instructions.md) first (tech stack, build, CI/CD, common pitfalls & solutions)
-- **Customizing the site?** → See [`.github/agents/customize.agent.md`](.github/agents/customize.agent.md)
-- **Writing documentation?** → See [`.github/agents/docs.agent.md`](.github/agents/docs.agent.md)
-- **Need setup/deployment help?** → [INSTALL.md](INSTALL.md)
-- **Troubleshooting & FAQ?** → [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-- **Customization & theming?** → [CUSTOMIZE.md](CUSTOMIZE.md)
-- **Quick 5-min start?** → [QUICKSTART.md](QUICKSTART.md)
+| Work                             | Instructions                                                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Pages, posts, news, and projects | [.github/instructions/markdown-content.instructions.md](.github/instructions/markdown-content.instructions.md)       |
+| Site settings and data           | [.github/instructions/yaml-configuration.instructions.md](.github/instructions/yaml-configuration.instructions.md)   |
+| Publications                     | [.github/instructions/bibtex-bibliography.instructions.md](.github/instructions/bibtex-bibliography.instructions.md) |
+| Templates                        | [.github/instructions/liquid-templates.instructions.md](.github/instructions/liquid-templates.instructions.md)       |
+| JavaScript                       | [.github/instructions/javascript-scripts.instructions.md](.github/instructions/javascript-scripts.instructions.md)   |
+| Site customization               | [.github/agents/customize.agent.md](.github/agents/customize.agent.md)                                               |
+| Documentation                    | [.github/agents/docs.agent.md](.github/agents/docs.agent.md)                                                         |
 
-## Essential Commands
+Preserve the author's wording, publication metadata, and personal files when editing layout or infrastructure. Keep changes within the requested scope and check references before removing resources. The reserved Projects page starts with `nav` and `sitemap` set to `false`.
 
-### Local Development (Docker)
-
-The recommended approach is using Docker.
+Use the locked dependencies and validate the resulting site.
 
 ```bash
-# Initial setup & start dev server
-docker compose pull && docker compose up
-# Site runs at http://localhost:8080
-
-# Rebuild after changing dependencies or Dockerfile
-docker compose up --build
-
-# Stop containers and free port 8080
-docker compose down
+npm ci
+bundle install
+npx --no-install prettier . --check
+JEKYLL_ENV=production bundle exec jekyll build
+npx --no-install purgecss -c purgecss.config.js
 ```
 
-### Pre-Commit Checklist
-
-Before every commit, you **must** run these steps:
-
-1.  **Format Code:**
-    ```bash
-    # (First time only)
-    npm install --save-dev prettier @shopify/prettier-plugin-liquid
-    # Format all files
-    npx prettier . --write
-    ```
-2.  **Build Locally & Verify:**
-
-    ```bash
-    # Rebuild the site
-    docker compose up --build
-
-    # Verify by visiting http://localhost:8080.
-    # Check navigation, pages, images, and dark mode.
-    ```
-
-## Critical Configuration
-
-When modifying `_config.yml`, these **must be updated together**:
-
-- **Personal site:** `url: https://username.github.io` + `baseurl:` (empty)
-- **Project site:** `url: https://username.github.io` + `baseurl: /repo-name/`
-- **YAML errors:** Quote strings with special characters: `title: "My: Cool Site"`
-
-## Development Workflow
-
-- **Git & Commits:** For commit message format and Git practices, see [.github/GIT_WORKFLOW.md](.github/GIT_WORKFLOW.md).
-- **Code-Specific Instructions:** Consult the relevant instruction file for your code type.
-
-| File Type                                     | Instruction File                                                                                |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Markdown content (`_posts/`, `_pages/`, etc.) | [markdown-content.instructions.md](.github/instructions/markdown-content.instructions.md)       |
-| YAML config (`_config.yml`, `_data/`)         | [yaml-configuration.instructions.md](.github/instructions/yaml-configuration.instructions.md)   |
-| BibTeX (`_bibliography/`)                     | [bibtex-bibliography.instructions.md](.github/instructions/bibtex-bibliography.instructions.md) |
-| Liquid templates (`_includes/`, `_layouts/`)  | [liquid-templates.instructions.md](.github/instructions/liquid-templates.instructions.md)       |
-| JavaScript (`_scripts/`)                      | [javascript-scripts.instructions.md](.github/instructions/javascript-scripts.instructions.md)   |
-
-## Common Issues
-
-For troubleshooting, see:
-
-- [Common Pitfalls & Workarounds](.github/copilot-instructions.md#common-pitfalls--workarounds) in copilot-instructions.md
-- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed solutions
-- [GitHub Issues](https://github.com/alshedivat/al-folio/issues) to search for your specific problem.
+Format changed files with Prettier when needed. Review the generated pages affected by the change, including navigation, local links, images, search, and light/dark mode. Report checks that could not run and their concrete blockers.

@@ -26,8 +26,8 @@ This al-folio repository uses Liquid templating extensively. When modifying `.li
 
 ### Important al-folio Liquid Components
 
-- `_includes/citation.liquid` – Bibliography entry rendering
-- `_includes/distill_scripts.liquid` – Distill.pub specific scripts
+- `_includes/citation.liquid` – Post citation block
+- `_layouts/bib.liquid` – Publication entry rendering
 - `_includes/footer.liquid` – Site footer
 - `_includes/head.liquid` – Page <head> section
 - `_includes/header.liquid` – Site header/navigation
@@ -49,15 +49,15 @@ Prettier with `@shopify/prettier-plugin-liquid` enforces formatting:
 ### Modifying Site Header/Navigation
 
 - Edit `_includes/header.liquid`
-- Add links to navigation array in `_config.yml` (see yaml-configuration.instructions.md)
-- Test by viewing site in browser: `docker compose up` → http://localhost:8080
+- Control page links with `nav` and `nav_order` in page frontmatter
+- Preview with `bundle exec jekyll serve` at http://localhost:4000
 
 ### Adding a New Component Include
 
 1. Create new file in `_includes/mycomponent.liquid`
 2. Use Liquid syntax for conditionals, loops, and variable output
 3. Call it from templates: `{% include mycomponent.liquid %}`
-4. Test: `docker compose up`
+4. Build with `bundle exec jekyll build` and inspect the generated markup
 
 ### Adjusting Styling with Liquid
 
@@ -78,23 +78,15 @@ Prettier with `@shopify/prettier-plugin-liquid` enforces formatting:
 2. **Build test:**
 
    ```bash
-   docker compose down
-   docker compose up
-   # Wait 30 seconds, check for errors in output
-   # No "Unknown tag" messages should appear
+   JEKYLL_ENV=production bundle exec jekyll build
+   bundle exec jekyll serve
    ```
 
 3. **Visual verification:**
-   - Open http://localhost:8080
+   - Open http://localhost:4000
    - Check that your changes rendered correctly
    - Verify no broken layout or missing content
 
-## Trust These Instructions
+Preserve valid output when blog and project collections are empty. Use `relative_url` for local links and escape text in attributes. Confirm includes, configured libraries, and asset paths exist after removing a feature.
 
-When working with Liquid templates:
-
-- Use `_includes/` and `_layouts/` as reference for syntax patterns
-- Follow existing formatting in files (Prettier will enforce consistency)
-- Always test locally before pushing (build must succeed)
-- For configuration changes, see yaml-configuration.instructions.md
-- Only search for additional details if error messages reference unfamiliar Liquid tags or Jekyll concepts
+For shared template changes, inspect the four main pages at desktop and mobile widths. Verify navigation, search, light/dark mode, images, and CV sections. Follow [AGENTS.md](../../AGENTS.md) for the shared validation commands.

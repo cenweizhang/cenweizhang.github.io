@@ -7,7 +7,7 @@ excludeAgent: "code-review"
 
 ## BibTeX Format Basics
 
-The al-folio repository uses BibTeX for managing publications. All entries are stored in `_bibliography/papers.bib`.
+The website repository uses BibTeX for managing publications. All entries are stored in `_bibliography/papers.bib`.
 
 ### Standard BibTeX Entry Types
 
@@ -39,20 +39,20 @@ The al-folio repository uses BibTeX for managing publications. All entries are s
 
 ## al-folio Custom BibTeX Keywords
 
-Beyond standard BibTeX fields, al-folio supports custom keywords for rich publications display:
+The publication template supports custom fields for links, previews, and abstracts.
 
 ### Available Custom Keywords
 
 - **abstract:** Full abstract text (multi-line text in curly braces)
 - **award:** Award or distinction (`award: Best Paper Award`)
 - **code:** URL to source code repository (`code: https://github.com/user/repo`)
-- **dimensions:** Dimensions badge ID for citation metrics
+- **google_scholar_id:** Article identifier used with stored citation counts
 - **doi:** Digital Object Identifier (`doi: 10.1234/example`)
 - **html:** URL to full text or project page (`html: https://example.com`)
-- **pdf:** URL or path to PDF file (`pdf: /assets/papers/2023-paper.pdf`)
+- **pdf:** URL or path to PDF file (`pdf={2023-paper.pdf}`)
 - **poster:** URL to conference poster (`poster: /assets/posters/poster.pdf`)
-- **preview:** URL to preview image (`preview: /assets/img/papers/paper-preview.jpg`)
-- **selected:** Boolean to feature on publications page (`selected: true`)
+- **preview:** URL to preview image (`preview={paper-preview.jpg}`)
+- **selected:** Boolean to feature on the homepage (`selected: true`)
 - **slides:** URL to presentation slides (`slides: /assets/slides/2023.pdf`)
 
 ### Example Entry with Custom Keywords
@@ -84,7 +84,7 @@ Beyond standard BibTeX fields, al-folio supports custom keywords for rich public
 3. **Curly braces:** Protect capitalized words in titles with `{Curly Braces}` to preserve capitalization
 4. **Special characters:** Use LaTeX escape sequences (`{\`e}`for é,`{\~n}` for ñ)
 5. **URLs:** Place URLs in `{curly braces}` to prevent issues
-6. **Alphabetical order:** Keep entries alphabetically sorted by key
+6. **Ordering:** Follow the existing entry order and the bibliography sorting settings in `_config.yml`
 
 ### Common Mistakes to Avoid
 
@@ -100,7 +100,7 @@ The `jekyll-scholar` plugin processes BibTeX and generates bibliography pages.
 ### How it Works
 
 1. Entries in `_bibliography/papers.bib` are read
-2. Pages marked with `layout: bib` render the bibliography
+2. `_pages/publications.md` renders the bibliography using `_layouts/bib.liquid`
 3. Posts/pages can reference entries using `{% cite key %}`
 4. Custom keywords control what displays on publication entries
 
@@ -113,7 +113,7 @@ In pages/posts, use:
 
 ## File Paths in BibTeX
 
-When using `pdf`, `poster`, `preview`, or similar fields:
+The template resolves publication asset fields as follows.
 
 - **PDF files:** Use just the filename (automatically resolved to `assets/pdf/`)
   - Example: `pdf={smith2023.pdf}` → resolves to `assets/pdf/smith2023.pdf`
@@ -130,10 +130,9 @@ When using `pdf`, `poster`, `preview`, or similar fields:
 1. **Syntax check:** Verify no unclosed braces or quotes
 2. **Build test:**
    ```bash
-   docker compose down
-   docker compose up
-   # Check output for "ERROR" or "Invalid bibtex"
-   # Publications should render at http://localhost:8080/publications/
+   JEKYLL_ENV=production bundle exec jekyll build
+   bundle exec jekyll serve
+   # Open http://localhost:4000/publications/
    ```
 3. **Publication page:** Open publications page and verify entries display correctly
 
@@ -151,24 +150,17 @@ When using `pdf`, `poster`, `preview`, or similar fields:
 1. Add entry to `_bibliography/papers.bib`
 2. Use consistent key naming (e.g., `LastnameYear` or `Lastname2023details`)
 3. Ensure all required fields are present
-4. Test build: `docker compose up`
+4. Build with `bundle exec jekyll build` and inspect the resulting entries
 
 ### Modifying Existing Entries
 
-- Can change any BibTeX field without breaking Jekyll
+- Preserve author order, contribution markers, titles, abstracts, and identifiers unless the user requests a change
 - Adding custom keywords (pdf, code, etc.) enriches display
 - Test build after modifications to verify display
 
 ### Removing Entries
 
 - Delete or comment out (prefix with `%`) the entire entry
-- No broken reference check needed; Jekyll-Scholar handles missing keys gracefully
+- Search for uses of the citation key and check linked assets before removing an entry
 
-## Trust These Instructions
-
-When working with BibTeX:
-
-- Follow the standard format shown in examples above
-- Always test locally with `docker compose up` after changes
-- Check the publications page at http://localhost:8080/publications to verify display
-- Only search for additional details if encountering error messages not mentioned here
+Preserve the existing author metadata and use the shared checks in [AGENTS.md](../../AGENTS.md).
