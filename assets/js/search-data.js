@@ -75,7 +75,7 @@ ninja.data = [
         
         {
           id: "news/news/announcement_1/",
-          title: "Joined Dolphin AI as a research algorithm intern working on AI for Medical...",
+          title: "💼 Joined Dolphin AI as a research algorithm intern working on AI for...",
           description: "",
           section: "News",
           handler: () => {
@@ -88,7 +88,7 @@ ninja.data = [
         
         {
           id: "news/news/announcement_2/",
-          title: "Received an offer for an MSc in Information Engineering at CUHK (starting Sep...",
+          title: "🎓 Received an offer for an MSc in Information Engineering at CUHK (starting...",
           description: "",
           section: "News",
           handler: () => {
@@ -101,7 +101,7 @@ ninja.data = [
         
         {
           id: "news/news/announcement_3/",
-          title: "Joined IQuest Research as a LLM algorithm intern (Medical Track).",
+          title: "💼 Joined IQuest Research as a LLM algorithm intern (Medical Track).",
           description: "",
           section: "News",
           handler: () => {
@@ -114,7 +114,20 @@ ninja.data = [
         
         {
           id: "news/news/announcement_4/",
-          title: "Our paper ‘From Baselines to Transport Geodesics’ has been accepted by NeurIPS 2026!...",
+          title: "🎉 Our paper ‘From Baselines to Transport Geodesics’ has been accepted by NeurIPS...",
+          description: "",
+          section: "News",
+          handler: () => {
+            
+              window.location.href = "/news/";
+            
+          },
+        },
+      
+        
+        {
+          id: "news/news/announcement_5/",
+          title: "🎉 Our paper ContourMPQ has been accepted by AAAI 2027! The camera-ready version...",
           description: "",
           section: "News",
           handler: () => {
