@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper 'From Baselines to Transport Geodesics' has been accepted by NeurIPS 2026! This is my first accepted paper work from my BSc year.
+🎉 Our paper 'From Baselines to Transport Geodesics' has been accepted by NeurIPS 2026! This is my first accepted paper work from my BSc year.
