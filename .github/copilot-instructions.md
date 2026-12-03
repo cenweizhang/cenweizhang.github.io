@@ -1,253 +1,64 @@
 # Copilot Coding Agent Instructions
 
-## Repository Overview
+Read [AGENTS.md](../AGENTS.md) and [README.md](../README.md) first. They define the current website structure, source locations, and validation commands.
 
-**al-folio** is a simple, clean, and responsive [Jekyll](https://jekyllrb.com/) theme for academics and researchers. It enables users to create professional portfolio and blog websites with minimal configuration. The repository serves both as a template and as a reference implementation.
+## Repository and stack
 
-- **Type:** Jekyll static site generator template
-- **Target Users:** Academics, researchers, and professionals
-- **Key Features:** CV display, publication bibliography, blog posts, projects, news/announcements, course listings
+This is Cenwei Zhang's personal academic website using Jekyll and al-folio. The main navigation contains About, Blog, Publications, and CV. A project index and collection are prepared for future use.
 
-## Tech Stack & Versions
+The site uses Jekyll 4, Ruby 3.3, Liquid templates, Markdown, YAML, SCSS, and JavaScript. The Node.js tools use Node 22. Bundler and npm lockfiles define the installed dependencies.
 
-**Core Technologies:**
+ImageMagick generates responsive image variants. Jekyll Scholar renders publications. The site also uses archive generation, RSS, sitemap generation, social links, math typesetting, search, and dark mode.
 
-- **Jekyll:** v4.x (Ruby static site generator)
-- **Ruby:** 3.3.5 (primary CI/CD version), 3.2.2 (some workflows)
-- **Python:** 3.13 (for nbconvert, jupyter notebook support)
-- **Node.js:** Latest (for purgecss and prettier)
-- **Docker:** Uses prebuilt image `amirpourmand/al-folio:v0.16.3` (Ruby slim-based)
+## Working with content
 
-**Build Dependencies (from Gemfile):**
+Use the source map in `README.md` to find the content file. Read existing data shapes before adding fields and preserve the author's wording during presentation changes.
 
-- `classifier-reborn` – Related posts calculation
-- `jekyll-archives-v2` – Archive page generation
-- `jekyll-jupyter-notebook` – Jupyter notebook embedding
-- `jekyll-minifier` – CSS/JS minification
-- `jekyll-paginate-v2` – Pagination
-- `jekyll-scholar` – Bibliography management
-- `jekyll-tabs` – Tab UI components
-- `jekyll-toc` – Table of contents generation
-- `jemoji` – Emoji support
-- Multiple other specialized jekyll plugins
+- `_pages/about.md` contains the biography and homepage configuration.
+- `_posts/` contains dated articles displayed in reverse chronological order.
+- `_bibliography/papers.bib` supplies the publications page and selected homepage papers.
+- `_data/cv.yml` supplies the CV webpage, and `_pages/cv.md` selects its downloadable PDF.
+- `_news/` contains announcements.
+- `_projects/` supplies the reserved Projects page, which uses `nav` and `sitemap` flags for activation.
 
-**Code Quality Tools:**
+The Blog and Projects pages handle empty collections. Keep that behavior when changing their templates.
 
-- **Prettier:** v3.8.0+ with `@shopify/prettier-plugin-liquid` – Code formatter (mandatory for PRs)
-- **Purgecss:** CSS purification for production builds
-
-## Building & Local Development
-
-### Docker (Recommended Approach)
-
-**Always use Docker for local development.** This ensures consistency with CI/CD and avoids Ruby/Python environment issues.
-
-**Initial Setup:**
-
-```bash
-docker compose pull                    # Pull prebuilt image
-docker compose up                      # Start development server
-# Site runs at http://localhost:8080
-```
-
-**Rebuilding with Updated Dependencies:**
-
-```bash
-docker compose up --build              # Rebuilds Docker image from Dockerfile
-docker compose up --force-recreate     # Forces complete rebuild
-```
+## Configuration and templates
 
-**For slim Docker image (if image size is critical):**
-
-```bash
-docker compose -f docker-compose-slim.yml up
-```
-
-**If Docker build fails:**
+Keep `url` set to `https://cenweizhang.github.io` and `baseurl` empty for this personal site. Generate local URLs with `relative_url`. Quote YAML values when punctuation could change their meaning.
 
-- Check disk space and available RAM
-- Kill any existing jekyll processes: `docker compose down`
-- For M1/M2 Mac: Ensure Docker Desktop is up-to-date
-- Linux users may need Docker group permissions: `sudo usermod -aG docker $USER` (then logout/login)
-
-### Bundle/Jekyll (Legacy, Use Docker Instead)
+Shared templates in `_includes/` and `_layouts/` serve several pages. Inspect their callers before removing includes, scripts, styles, or assets. Trace imports in `assets/js/search/` because search dependencies also reference one another.
 
-```bash
-bundle install                         # Install Ruby gems
-pip install jupyter                    # Install Python dependencies
-bundle exec jekyll serve --port 4000   # Run at http://localhost:4000
-```
+Keep plugin declarations in `_config.yml` consistent with `Gemfile`. Inspect the corresponding loading condition when removing a third-party library. Read the matching instruction file under `.github/instructions/` for detailed syntax and examples.
 
-### Important Build Requirements
+## Local development
 
-- **ImageMagick must be installed** – Required for image processing plugins
-  - Docker: Installed automatically
-  - Local: `sudo apt-get install imagemagick` (Linux) or `brew install imagemagick` (Mac)
-- **nbconvert must be upgraded before build** – `pip3 install --upgrade nbconvert`
-- **Always set JEKYLL_ENV=production for production builds** – Required for CSS/JS minification
+Install Ruby 3.3, Bundler, Node.js 22, and ImageMagick. Use `bundle install` and `npm ci` to install the declared dependencies. Preview the site with `bundle exec jekyll serve` at `http://localhost:4000`.
 
-## Project Layout & Key Files
+Use the commands in `AGENTS.md` for the production build, PurgeCSS, and formatting checks. Follow `.prettierignore` for generated, vendored, and mixed Liquid/JavaScript files.
 
-### Root Directory Structure
+## GitHub workflows
 
-- `_bibliography/papers.bib` – BibTeX bibliography for publications
-- `_config.yml` – **Primary configuration file** (title, author, URLs, baseurl, feature flags)
-- `_data/` – YAML data files (socials.yml, coauthors.yml, cv.yml, citations.yml, venues.yml, repositories.yml)
-- `_includes/` – Reusable Liquid template components
-- `_layouts/` – Page layout templates (about.liquid, post.liquid, bib.liquid, distill.liquid, cv.liquid, etc.)
-- `_news/` – News/announcement entries
-- `_pages/` – Static pages (about.md, cv.md, publications.md, projects.md, teaching.md, etc.)
-- `_posts/` – Blog posts (format: YYYY-MM-DD-title.md)
-- `_projects/` – Project showcase entries
-- `_sass/` – SCSS stylesheets
-- `_scripts/` – JavaScript files for functionality
-- `_teachings/` – Course and teaching entries
-- `assets/img/` – Images, profile pictures
-- `docker-compose.yml` – Docker compose configuration
-- `Dockerfile` – Docker image definition
-- `Gemfile` & `Gemfile.lock` – Ruby dependency specifications
-- `package.json` – Node.js dependencies (prettier only)
-- `purgecss.config.js` – PurgeCSS configuration for production CSS optimization
+| Workflow                  | Purpose                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `deploy.yml`              | Build and optimize the site, upload PR preview artifacts, and publish `main` to `gh-pages` |
+| `prettier.yml`            | Check formatting with locked npm dependencies                                              |
+| `codeql.yml`              | Analyze JavaScript                                                                         |
+| `copilot-setup-steps.yml` | Prepare the agent's development environment                                                |
+| `update-citations.yml`    | Refresh stored publication citation counts                                                 |
 
-### Configuration Priority
-
-When making changes:
+Pull requests run the site build and produce a `site-preview` artifact. Successful builds on `main` publish to the generated `gh-pages` branch. Check the workflow logs when a build or deployment fails.
 
-1. **Always start with `_config.yml`** for site-wide settings
-2. **Feature flags are in `_config.yml`** – Look for `enabled: true/false` options
-3. **Social media links:** `_data/socials.yml`
-4. **Content data:** Respective `_data/*.yml` files
-5. **Styling:** `_sass/` directory (uses SCSS)
+## Validation
 
-## CI/CD Pipeline & Validation
+Check the complete diff and run the shared commands in `AGENTS.md`. Inspect the affected pages, their local links, and their images or downloads. For shared template changes, also inspect all four primary pages, responsive navigation, search, and both themes.
 
-### GitHub Workflows (in `.github/workflows/`)
-
-- **deploy.yml** – Main deployment workflow (runs on push/PR to main/master)
-  - Sets up Ruby 3.3.5, Python 3.13
-  - Installs imagemagick, nbconvert
-  - Runs `bundle exec jekyll build` with JEKYLL_ENV=production
-  - Runs purgecss for CSS optimization
-  - Commits built site to gh-pages branch
-  - **Triggers on:** Changes to site files, assets, config (NOT documentation files alone)
-- **prettier.yml** – Code formatting validation (mandatory)
-  - Runs prettier on all files
-  - **Fails PRs if code is not properly formatted**
-  - Generates HTML diff artifact on failure
-  - Must install prettier locally to avoid failures: `npm install prettier @shopify/prettier-plugin-liquid`
-- **broken-links.yml, broken-links-site.yml** – Link validation
-- **axe.yml** – Accessibility testing
-- **codeql.yml** – Security scanning
-- **update-citations.yml** – Automatic citation updates
-- **render-cv.yml** – CV rendering from RenderCV format
-
-### Pre-commit Requirements
-
-**You must run these locally before pushing:**
+Report the results of executed checks and any concrete environment blocker. Use `.github/GIT_WORKFLOW.md` for staging, commit messages, and review conventions.
 
-1. **Prettier formatting (mandatory):**
+## Common issues
 
-```bash
-npm install --save-dev prettier @shopify/prettier-plugin-liquid
-npx prettier . --write
-```
+For YAML parse errors, inspect indentation and quoted values. For unknown Liquid tags, verify the plugin is installed and declared. For missing styles or scripts, inspect generated URLs and the corresponding files under `_site/`.
 
-2. **Local build test with Jekyll:**
+For a missing post, check its filename format, frontmatter, and date. For publication errors, inspect BibTeX braces, commas, citation keys, and local PDF paths. For malformed search data, verify generated JavaScript and use `jsonify` when interpolating Liquid strings.
 
-```bash
-docker compose pull && docker compose up
-# Let it build (wait 30-60 seconds)
-# Visit http://localhost:8080 and verify site renders correctly
-# Exit with Ctrl+C
-```
-
-3. **Or run full build simulation:**
-
-```bash
-docker compose up --build
-bundle exec jekyll build
-# Check for errors in output
-```
-
-## Common Pitfalls & Workarounds
-
-### YAML Syntax Errors in \_config.yml
-
-- **Problem:** Special characters (`:`, `&`, `#`) in values cause parse errors
-- **Solution:** Quote string values: `title: "My: Cool Site"`
-- **Debug:** Run locally to see detailed error: `bundle exec jekyll build`
-
-### "Unknown tag 'toc'" Error on Deployment
-
-- **Problem:** Deploy succeeds locally but fails on GitHub Actions
-- **Cause:** Jekyll plugins don't load properly
-- **Solution:** Verify gh-pages branch is set as deployment source in Settings → Pages
-
-### CSS/JS Not Loading After Deploy
-
-- **Problem:** Site loads but has no styling
-- **Cause:** Incorrect `url` and `baseurl` in `_config.yml`
-- **Fix:**
-  - Personal site: `url: https://username.github.io`, `baseurl:` (empty)
-  - Project site: `url: https://username.github.io`, `baseurl: /repo-name/`
-  - Clear browser cache (Ctrl+Shift+Del or private browsing)
-
-### Prettier Formatting Failures
-
-- **Problem:** PR fails prettier check after local builds passed
-- **Solution:** Run prettier before committing:
-  ```bash
-  npx prettier . --write
-  git add . && git commit -m "Format code with prettier"
-  ```
-
-### Port 8080 or 4000 Already in Use
-
-- **Docker:** `docker compose down` then `docker compose up`
-- **Ruby:** Kill process: `lsof -i :4000 | grep LISTEN | awk '{print $2}' | xargs kill`
-
-### Related Posts Errors ("Zero vectors cannot be normalized")
-
-- **Cause:** Empty blog posts or posts with only stop words confuse classifier-reborn
-- **Solution:** Add meaningful content to posts, or set `related_posts: false` in post frontmatter
-
-## File Format Specifications
-
-### Blog Post Frontmatter (\_posts/)
-
-```yaml
----
-layout: post
-title: Post Title
-date: YYYY-MM-DD
-categories: category-name
----
-```
-
-### Project Frontmatter (\_projects/)
-
-```yaml
----
-layout: page
-title: Project Name
-description: Short description
-img: /assets/img/project-image.jpg
-importance: 1
----
-```
-
-### BibTeX Format (papers.bib)
-
-- Standard BibTeX format
-- al-folio supports custom keywords: `pdf`, `code`, `preview`, `doi`, etc.
-- Check CUSTOMIZE.md for custom bibtex keyword documentation
-
-## Trust These Instructions
-
-This guidance documents the tested, working build process and project structure. **Trust these instructions and only perform additional searches if:**
-
-1. Specific information contradicts what you observe in the codebase
-2. You need implementation details beyond what's documented
-3. Error messages reference features or files not mentioned here
-
-The instructions are designed to reduce unnecessary exploration and allow you to focus on code changes.
+Keep instructions accurate as source files change. Use current repository behavior to resolve obsolete upstream guidance.

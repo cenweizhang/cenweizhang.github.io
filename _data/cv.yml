@@ -1,6 +1,6 @@
 cv:
   name: Cenwei Zhang
-  label: Mr. Selwyn 
+  label: Mr. Selwyn
   email: cwzhang2001@gmail.com
   misc: Download full resume (EN/CN) via the top-right PDF icon.
 
@@ -20,7 +20,7 @@ cv:
           - VLA Training on Physical AI.
 
       - institution: Shanghai Jiao Tong University
-        location: Shanghai, China 
+        location: Shanghai, China
         studyType: Bachelor of Engineering
         start_date: 2022
         end_date: 2026
@@ -40,7 +40,7 @@ cv:
         summary: LLM & Medical Multimodel Analysis
         highlights:
           - Working&Deepseeking NOW.
-          
+
       - company: Dolphin AI
         position: AI Research Intern
         location: Zhejiang, China
@@ -71,4 +71,3 @@ cv:
 
       - name: Cantonese
         summary: "A bit"
-        

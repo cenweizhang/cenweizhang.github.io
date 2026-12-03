@@ -1,47 +1,15 @@
-# Git Workflow
+# Git workflow
 
-This document outlines the conventions for using Git and writing commit messages in this project.
+Create a branch from the current `main` and keep each commit focused on a reviewable change. Check the working tree before editing and preserve existing user changes.
 
-## Commit Message Format
+Use the conventional commit format.
 
-All commit messages should follow this format:
-
-```
+```text
 <type>: <subject>
-
-<body (optional)>
 ```
 
-**Types:**
+Use `feat` for features, `fix` for corrections, `docs` for documentation, `style` for formatting, and `chore` for maintenance.
 
-- `feat`: A new feature
-- `fix`: A bug fix
-- `docs`: Documentation only changes
-- `style`: Changes that do not affect the meaning of the code (white-space, formatting, etc.)
-- `config`: Changes to configuration files
-- `chore`: Changes to the build process or auxiliary tools and libraries
+Stage the intended paths explicitly, inspect the complete diff, and run the checks in [AGENTS.md](../AGENTS.md). Keep generated `_site/`, local caches, installed dependencies, and credentials outside commits. Track dependency lockfiles alongside their manifests.
 
-**Examples:**
-
-```
-feat: Add dark mode toggle button to header
-fix: Correct baseurl in project site configuration
-docs: Update INSTALL.md with Docker troubleshooting
-style: Format all Liquid templates with Prettier
-config: Enable blog section in _config.yml
-chore: Update Jekyll dependencies with bundle update --all
-```
-
-## Staging Changes
-
-**Always `git add` files explicitly.** Do not stage everything with `git add .` unless you are certain of what's being committed. Check `git status` first to review your changes.
-
-## What NOT to Commit
-
-**Always obey the project's [`.gitignore`](../.gitignore) file.** It prevents the accidental commit of:
-
-- Build outputs (`_site/`, `.jekyll-cache/`)
-- Dependencies (`node_modules/`, `vendor/`)
-- OS-specific files (`.DS_store`)
-- Editor temporary files (`.idea/`, `.swp`, `.swo`)
-- Secrets and API keys (never commit credentials)
+Describe the resulting behavior and validation in the pull request. Keep the pull request available for review until the user authorizes merging.
