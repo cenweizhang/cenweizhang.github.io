@@ -113,6 +113,19 @@ ninja.data = [
       
         
         {
+          id: "news/news/announcement_6/",
+          title: "🎓 Earned my Bachelor of Engineering degree from Shanghai Jiao Tong University (SJTU)....",
+          description: "",
+          section: "News",
+          handler: () => {
+            
+              window.location.href = "/news/";
+            
+          },
+        },
+      
+        
+        {
           id: "news/news/announcement_4/",
           title: "🎉 Our paper ‘From Baselines to Transport Geodesics’ has been accepted by NeurIPS...",
           description: "",
