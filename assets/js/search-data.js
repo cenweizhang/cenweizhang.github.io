@@ -127,7 +127,7 @@ ninja.data = [
         
         {
           id: "news/news/announcement_5/",
-          title: "🎉 Our paper ContourMPQ has been accepted by AAAI 2027! The camera-ready version...",
+          title: "🎉 Our paper ‘ContourMPQ’ has been accepted by AAAI 2027! The camera-ready version...",
           description: "",
           section: "News",
           handler: () => {
