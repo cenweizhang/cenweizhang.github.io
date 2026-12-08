@@ -9,6 +9,7 @@
   url       = {https://cspaper.org/openprint/20261208.0001v1},
   html      = {https://cspaper.org/openprint/20261208.0001v1},
   preview   = {ContourMPQ_overview.png},
+  selected  = {true},
   code      = {https://github.com/KaibingHu992/ContourMPQ},
   abstract  = {Post-training quantization can preserve the area of a medical segmentation mask while shifting, breaking, or roughening its contour. Full-grid logit MSE is a weak allocation signal because threshold-sensitive pixels occupy a narrow decoder region, allowing boundary-changing errors to be diluted by background. We propose ContourMPQ, a mixed-precision allocator that turns the FP32 contour into a calibration signal. It probes executable group-bit actions with the deployment quantizer, enforces monotone cost ordering, and exactly assigns a parameter-weighted bit budget across encoder groups. We establish that, for regular contours under small perturbations, boundary-localized logit error controls mean squared contour displacement, and a thin-tube estimate justifies measuring it in a narrow spatial band. In AvgW3/A3 tests on 1,249 held-out Polyp cases, ContourMPQ improves Dice over Global-MSE in 10 of 12 calibration draws. The paired effects are a 2.04-percentage-point Dice gain, a 0.0227 surface BF1 gain, and a 5.16-pixel surface HD95 reduction. It leads selected low-bit baselines on 1,960 Polyp cases per draw and transfers to ISIC with fresh calibration. On the holdout, the unweighted band improves mean scores over inverse-slope allocation and remains competitive with soft weighting.}
 }

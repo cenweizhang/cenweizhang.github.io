@@ -130,8 +130,8 @@ jekyll-archives:
 # Publications
 
 scholar:
-  last_name: [Cenwei]
-  first_name: [Zhang, Z.]
+  last_name: [Zhang]
+  first_name: [Cenwei]
 
   style: apa
   locale: en
