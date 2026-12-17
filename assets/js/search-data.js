@@ -29,6 +29,12 @@ ninja.data = [
     
   
     
+  
+    
+  
+    
+  
+    
       {
         id: "nav-/blog/",
         title: "blog",
@@ -67,6 +73,30 @@ ninja.data = [
     
   
   
+    
+      {
+        id: "post-/blog/2026/about-this-blog/",
+        title: "About This Blog",
+        description: "For now, I’ll be posting my study notes on statistics, probabilistic machine learning, and AI foundation models.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/about-this-blog/";
+          
+        },
+      },
+    
+      {
+        id: "post-/blog/2026/about-this-blog-zh/",
+        title: "关于这个博客",
+        description: "接下来一段时间，这里主要更新统计学、概率机器学习和 AI 基础模型相关的学习随笔。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/about-this-blog-zh/";
+          
+        },
+      },
     
   
   
