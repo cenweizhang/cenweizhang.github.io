@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% if page.lang == 'zh-CN' %}
+  {% assign blog_title = page.title %}
+  {% assign posts = site.posts | where: 'lang', page.lang %}
+  {% assign date_format = '%Y年%-m月%-d日' %}
+  {% assign empty_message = '暂无文章。' %}
+{% else %}
+  {% assign blog_title = site.blog_name %}
+  {% assign posts = site.posts | where_exp: 'post', 'post.lang == nil or post.lang == page.lang' %}
+  {% assign date_format = '%B %d, %Y' %}
+  {% assign empty_message = 'Posts will appear here.' %}
+{% endif %}
+
+<div class="post">
+  <div class="header-bar">
+    <h1>{{ blog_title }}</h1>
+    <h2>{{ page.description | default: site.blog_description }}</h2>
+    {% include blog-language.liquid %}
+  </div>
+
+  {% if posts.size > 0 %}
+    <ul class="post-list">
+      {% for post in posts %}
+        <li>
+          <h3>
+            <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h3>
+          <p>{{ post.description }}</p>
+          <p class="post-meta">{{ post.date | date: date_format }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{{ empty_message }}</p>
+  {% endif %}
+</div>

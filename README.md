@@ -15,6 +15,8 @@ Personal academic website built with Jekyll and [al-folio](https://github.com/al
 
 The four main pages are `/`, `/blog/`, `/publications/`, and `/cv/`. To publish projects, add Markdown files to `_projects/` and set `nav` and `sitemap` to `true` in `_pages/projects.md`.
 
+The blog lists English posts at `/blog/` and Chinese posts at `/blog/zh/`. For a bilingual post, give the two Markdown files distinct slugs (for example, `about-this-blog` and `about-this-blog-zh`) and the same unique `translation_id`. Set `lang: en` on the English post and `lang: zh-CN` on the Chinese post. The language switch appears when both versions are published. Posts without a language appear in the English list.
+
 For a local preview, install Ruby 3.3, Bundler, Node.js 22, and ImageMagick, then run the following commands.
 
 ```bash

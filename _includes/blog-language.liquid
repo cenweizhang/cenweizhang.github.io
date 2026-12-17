@@ -1,0 +1,20 @@
+{% if page.lang == 'zh-CN' %}
+  {% assign target_lang = 'en' %}
+  {% assign language_label = 'English' %}
+{% else %}
+  {% assign target_lang = 'zh-CN' %}
+  {% assign language_label = '中文' %}
+{% endif %}
+
+{% if page.layout == 'blog' %}
+  {% assign translations = site.pages | where: 'layout', 'blog' %}
+{% elsif page.translation_id and page.translation_id != blank %}
+  {% assign translations = site.posts | where: 'translation_id', page.translation_id %}
+{% endif %}
+{% assign translation = translations | where: 'lang', target_lang | first %}
+{% if translation %}
+  <a class="blog-language" href="{{ translation.url | relative_url }}" rel="alternate" lang="{{ target_lang }}" hreflang="{{ target_lang }}">
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
+    {{ language_label }}
+  </a>
+{% endif %}

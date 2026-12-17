@@ -15,9 +15,18 @@ layout: default
 
 <div class="post">
   <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-heading">
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.translation_id %}
+        {% include blog-language.liquid %}
+      {% endif %}
+    </div>
     <p class="post-meta">
-      Created on {{ page.date | date: '%B %d, %Y' }}
+      {% if page.lang == 'zh-CN' %}
+        发布于 {{ page.date | date: '%Y年%-m月%-d日' }}
+      {% else %}
+        Created on {{ page.date | date: '%B %d, %Y' }}
+      {% endif %}
       {% if page.author %}by {{ page.author }}{% endif %}
       {% assign last_date = page.last_modified_at | default: page.last_updated %}
       {% if last_date %}, last updated on {{ last_date | date: '%B %d, %Y' }}{% endif %}
