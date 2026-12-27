@@ -28,7 +28,8 @@ let updateThemeLabel = () => {
 let applyTheme = () => {
   const theme = determineComputedTheme();
   updateThemeLabel();
-  transTheme();
+  // The initial preference is applied in the head, before the first paint.
+  if (document.documentElement.hasAttribute("data-theme")) transTheme();
   document.documentElement.setAttribute("data-theme", theme);
   setHighlight(theme);
   setSearchTheme(theme);
@@ -56,11 +57,13 @@ let setSearchTheme = (theme) => {
   }
 };
 
+let themeTransitionTimer;
 let transTheme = () => {
+  clearTimeout(themeTransitionTimer);
   document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
+  themeTransitionTimer = window.setTimeout(() => {
     document.documentElement.classList.remove("transition");
-  }, 500);
+  }, 360);
 };
 
 let determineThemeSetting = () => {
