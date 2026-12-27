@@ -20,7 +20,7 @@ last_updated: false
 
 # Layout and navigation
 
-navbar_fixed: false
+navbar_fixed: true
 footer_fixed: false
 max_width: 1060px
 back_to_top: true
