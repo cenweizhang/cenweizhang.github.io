@@ -30,6 +30,8 @@
     gap: clamp(1.5rem, 3vw, 2.5rem);
 
     .nav-link {
+      position: relative;
+      width: fit-content;
       padding-inline: 0;
       color: var(--global-text-color);
       font-size: 0.95rem;
@@ -41,10 +43,27 @@
     }
     .active > .nav-link {
       background: none;
-      text-decoration: underline;
-      text-decoration-color: var(--global-accent-color);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.5em;
+    }
+
+    .nav-link::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0.25rem;
+      height: 2px;
+      background: var(--global-accent-color);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .active > .nav-link::before,
+    .nav-link:focus-visible::before {
+      transform: scaleX(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover::before {
+        transform: scaleX(1);
+      }
     }
   }
 }
@@ -94,7 +113,6 @@
     background-color: var(--global-text-color);
     border-radius: 1px;
     margin-bottom: 4px;
-    transition: all 0.2s;
   }
 
   .top-bar {

@@ -1,3 +1,11 @@
+{% if site.back_to_top %}
+  <button type="button" id="back-to-top" aria-label="Back to top" title="Back to top" inert>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="m5 15 7-7 7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+  </button>
+{% endif %}
+
 {% capture footer_contents %}
   &copy; Copyright {{ site.time | date: '%Y' }}
   {{ site.first_name }}

@@ -1,0 +1,141 @@
+// Short transitions for controls, a softer curve for entering content.
+$settle: cubic-bezier(0.22, 0.72, 0.24, 1);
+
+@media (prefers-reduced-motion: no-preference) {
+  // Opt in only for native, same-origin document navigations.
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 260ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0.2;
+      transform: translateY(8px);
+    }
+  }
+
+  .intro .post-title,
+  .intro .desc,
+  .intro .profile,
+  .is-arriving {
+    animation: arrive 440ms $settle backwards;
+  }
+
+  .intro .desc {
+    animation-delay: 55ms;
+  }
+  .intro .profile {
+    animation-delay: 110ms;
+  }
+
+  // Preserve the theme's existing hues and move between them together.
+  html.transition {
+    body,
+    #navbar,
+    #navbar .container,
+    .table,
+    .table th,
+    .table tr,
+    .card,
+    .list-group-item,
+    .periodical,
+    .post-meta,
+    .post-description,
+    .contact-note,
+    .profile .more-info p,
+    .intro .desc,
+    .bibliography,
+    footer,
+    footer .container {
+      transition:
+        color 300ms ease,
+        background-color 300ms ease,
+        border-color 300ms ease;
+    }
+
+    #light-toggle svg {
+      animation: switch-icon 240ms $settle;
+    }
+  }
+
+  @keyframes switch-icon {
+    from {
+      opacity: 0.35;
+      transform: rotate(-15deg) scale(0.9);
+    }
+  }
+
+  a,
+  #navbar .nav-link,
+  .nav-tools button,
+  #search-toggle i,
+  .publications .links .btn,
+  .cv-download,
+  .blog-language {
+    transition:
+      color 180ms ease,
+      border-color 180ms ease,
+      text-decoration-color 180ms ease;
+  }
+
+  #navbar .nav-link::before,
+  .about h2 a svg {
+    transition:
+      transform 220ms $settle,
+      background-color 240ms ease;
+  }
+
+  .navbar-toggler .icon-bar {
+    transition:
+      transform 200ms ease,
+      opacity 200ms ease,
+      background-color 240ms ease;
+  }
+
+  .paper-panel {
+    transition:
+      grid-template-rows 300ms $settle,
+      margin-top 300ms $settle,
+      opacity 240ms ease,
+      visibility 300ms,
+      background-color 300ms ease;
+  }
+
+  #back-to-top {
+    transition:
+      opacity 180ms ease,
+      visibility 180ms,
+      color 300ms ease,
+      background-color 300ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .about h2 a:hover svg {
+      transform: translateX(3px);
+    }
+
+    // Animate the wrapper so medium-zoom owns the image transform.
+    .publications .abbr figure,
+    .publications .abbr > .preview {
+      transition: transform 340ms $settle;
+      &:hover {
+        transform: scale(1.025);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // Third-party controls also ship with effects of their own.
+  #navbar .collapsing,
+  .publications .btn,
+  img.medium-zoom-image,
+  .medium-zoom-overlay {
+    transition-duration: 0.01ms !important;
+  }
+}
