@@ -55,19 +55,6 @@ code {
   word-wrap: break-word;
 }
 
-// Themes transition
-
-@media (prefers-reduced-motion: no-preference) {
-  html.transition body,
-  html.transition #navbar,
-  html.transition footer {
-    transition:
-      color 160ms,
-      background-color 160ms,
-      border-color 160ms;
-  }
-}
-
 // Copy button
 
 .code-display-wrapper {

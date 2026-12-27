@@ -49,6 +49,13 @@
     display: none;
   }
 
+  body:not(.sticky-bottom-footer) #back-to-top {
+    position: fixed;
+    right: 0;
+    bottom: 4rem;
+    margin-block: 0;
+  }
+
   .only-light {
     display: block;
   }
@@ -61,10 +68,31 @@
     color: var(--global-back-to-top-text-color);
     background: var(--global-back-to-top-bg-color);
     bottom: v.$back-to-top-bottom;
-    right: v.$back-to-top-right;
+    margin-right: v.$back-to-top-right;
     height: v.$back-to-top-height;
     width: v.$back-to-top-width;
     z-index: v.$back-to-top-z-index;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    position: sticky;
+    align-self: flex-end;
+    flex-shrink: 0;
+    // Use the space below main so the button stops above the footer.
+    margin-block: -(v.$back-to-top-height + 16px) 16px;
+
+    &[inert] {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    @media (max-width: 767.98px) {
+      bottom: 1rem;
+      margin-right: 1rem;
+    }
   }
 }
 
@@ -112,11 +140,6 @@ html[data-theme-setting="dark"] {
 
   #light-toggle-light {
     display: none;
-  }
-
-  #back-to-top {
-    color: var(--global-back-to-top-text-color);
-    background: var(--global-back-to-top-bg-color);
   }
 }
 
