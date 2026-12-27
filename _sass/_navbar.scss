@@ -2,27 +2,60 @@
  * Navigation bar and header customization
  ******************************************************************************/
 
+// Reserve the full height in normal flow. Only the fixed row changes as
+// the signature folds, so the page and the back-to-top observer stay put.
+@mixin navigation-size($expanded, $width) {
+  html {
+    scroll-padding-top: $expanded + 8px;
+  }
+
+  body.fixed-top-nav > header {
+    flex-shrink: 0;
+    height: $expanded;
+  }
+
+  #navbar .site-signature {
+    height: $expanded - 1px;
+    width: $width;
+
+    svg,
+    canvas {
+      width: $width;
+    }
+  }
+}
+
+@include navigation-size(82px, 167px);
+
 #navbar {
   padding: 0;
   background: var(--global-bg-color);
   box-shadow: none;
+  // Keep search and zoomed figures above the fixed bar.
+  z-index: 998;
+
+  @supports (backdrop-filter: blur(14px)) {
+    background-color: color-mix(in srgb, var(--global-bg-color) 94%, transparent);
+    backdrop-filter: blur(14px);
+  }
 
   .container {
-    min-height: 5rem;
     border-bottom: 1px solid var(--global-divider-color);
   }
 
-  .navbar-brand {
-    display: inline-flex;
+  .site-signature {
+    display: flex;
+    position: relative;
     align-items: center;
-    gap: 0.8rem;
-    font: 500 1.35rem var(--font-serif);
-    letter-spacing: -0.04em;
-    color: var(--global-text-color);
-    text-decoration: none;
+    color: var(--global-accent-color);
+    padding: 0;
 
-    svg {
-      color: var(--global-accent-color);
+    svg,
+    canvas {
+      position: absolute;
+      left: -2px;
+      height: auto;
+      pointer-events: none;
     }
   }
 
@@ -194,19 +227,19 @@
 }
 
 @media (max-width: 767.98px) {
+  @include navigation-size(74px, 146px);
+
   #navbar {
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+
     .container {
-      min-height: 4rem;
       padding-inline: 5vw;
     }
 
-    .navbar-brand {
+    .site-signature {
       margin: 0;
-      gap: 0.45rem;
-      font-size: 1.1rem;
-      svg {
-        width: 2.1rem;
-      }
     }
 
     .navbar-nav {

@@ -6,11 +6,20 @@
       {% if site_name == 'blank' %}
         {% capture site_name %}{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}{% endcapture %}
       {% endif %}
-      <a class="navbar-brand" href="{{ '/' | relative_url }}" aria-label="{{ site_name | escape }} home">
-        <svg width="46" height="30" viewBox="0 0 48 30" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M24 12C29 6 32 3 38 3C51 3 50 26 37 26C31 26 28 23 23 18C18 24 15 27 9 27C-3 27 -2 5 10 5C16 5 20 8 24 12ZM21 16C17 12 13 8 10 8C2 8 1 23 10 23C14 23 17 20 21 16ZM26 15C31 20 34 23 38 23C46 23 46 7 38 7C34 7 31 9 26 15Z"/>
+      <a class="navbar-brand site-signature" href="{{ '/' | relative_url }}" aria-label="{{ site_name | escape }} home">
+        <!-- The six pen strokes double as the static signature when canvas is unavailable. -->
+        <svg viewBox="0 -14 260 96" aria-hidden="true" fill="currentColor">
+          <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M52 24C65 4 45 1 29 11C5 26 1 58 22 59C32 60 43 52 51 44"/>
+            <path d="M51 44C68 43 80 23 68 26C56 28 43 56 59 56C70 56 80 43 87 29"/>
+            <path d="M87 29C85 36 81 47 78 56C85 39 98 23 105 27C112 31 90 57 105 56C113 56 120 44 127 28"/>
+            <path d="M127 28C122 41 113 58 124 56C133 55 141 36 145 28C141 40 134 58 144 56C154 54 165 29 160 27C155 26 156 41 174 40"/>
+            <path d="M174 40C193 37 197 22 186 26C175 30 160 57 178 56C190 55 202 40 208 28"/>
+            <path d="M208 28C203 40 192 59 207 56C219 54 232 40 248 39"/>
+          </g>
+          <path d="M214 6Q215 13 221 14Q215 15 214 22Q213 15 207 14Q213 13 214 6M9 15l1 4 3 1-3 1-1 4-1-4-3-1 3-1zM241 48l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
         </svg>
-        {% if page.permalink != '/' %}{{ site_name }}{% endif %}
+        <canvas width="520" height="192" hidden aria-hidden="true"></canvas>
       </a>
       {% if page.permalink == '/' and site.enable_navbar_social %}
         <div class="navbar-brand social">{% social_links %}</div>
@@ -135,3 +144,4 @@
     </div>
   </nav>
 </header>
+<script async src="{{ '/assets/js/signature.js' | relative_url | bust_file_cache }}"></script>
