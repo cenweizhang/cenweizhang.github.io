@@ -2,21 +2,67 @@
  * Typography styles: Headings, text, links, tables, blockquotes
  ******************************************************************************/
 
-@use "variables" as v;
+body {
+  font: 400 1rem/1.7 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
 
-p,
 h1,
 h2,
 h3,
-h4,
-h5,
-h6,
-em,
-div,
-li,
-span,
-strong {
-  color: var(--global-text-color);
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+strong,
+b {
+  font-weight: 600;
+}
+p {
+  margin-bottom: 1.25em;
+}
+.post-header {
+  margin-bottom: 2rem;
+}
+
+.post-header > .post-title:first-letter,
+.nav-link:first-letter {
+  text-transform: uppercase;
+}
+
+a,
+table.table a {
+  color: var(--global-theme-color);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+
+  &:hover {
+    color: var(--global-hover-color);
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
 }
 
 hr {
@@ -35,20 +81,6 @@ table {
   }
 }
 
-a,
-table.table a {
-  color: var(--global-theme-color);
-
-  &:hover {
-    color: var(--global-theme-color);
-    text-decoration: underline;
-  }
-
-  &:hover:after :not(.nav-item.dropdown) {
-    width: 100%;
-  }
-}
-
 .table-dark {
   background-color: transparent;
   &.table-bordered {
@@ -58,7 +90,7 @@ table.table a {
 
 blockquote {
   background: var(--global-bg-color);
-  border-left: 5px solid var(--global-theme-color);
+  border-left: 2px solid var(--global-accent-color);
   margin: 1.5em 0;
   padding: 1em;
   font-size: 1.2rem;
