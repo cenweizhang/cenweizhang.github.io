@@ -57,12 +57,15 @@ code {
 
 // Themes transition
 
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
+@media (prefers-reduced-motion: no-preference) {
+  html.transition body,
+  html.transition #navbar,
+  html.transition footer {
+    transition:
+      color 160ms,
+      background-color 160ms,
+      border-color 160ms;
+  }
 }
 
 // Copy button
@@ -276,7 +279,7 @@ nav[data-toggle="toc"] {
 
 ::highlight(search) {
   background-color: var(--global-theme-color);
-  color: var(--global-text-color);
+  color: var(--global-bg-color);
 }
 
 // Other utilities

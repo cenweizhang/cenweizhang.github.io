@@ -1,32 +1,23 @@
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
+      {% assign site_name = site.title %}
+      {% if site_name == 'blank' %}
+        {% capture site_name %}{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}{% endcapture %}
+      {% endif %}
+      <a class="navbar-brand" href="{{ '/' | relative_url }}" aria-label="{{ site_name | escape }} home">
+        <svg width="46" height="30" viewBox="0 0 48 30" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M24 12C29 6 32 3 38 3C51 3 50 26 37 26C31 26 28 23 23 18C18 24 15 27 9 27C-3 27 -2 5 10 5C16 5 20 8 24 12ZM21 16C17 12 13 8 10 8C2 8 1 23 10 23C14 23 17 20 21 16ZM26 15C31 20 34 23 38 23C46 23 46 7 38 7C34 7 31 9 26 15Z"/>
+        </svg>
+        {% if page.permalink != '/' %}{{ site_name }}{% endif %}
+      </a>
+      {% if page.permalink == '/' and site.enable_navbar_social %}
         <div class="navbar-brand social">{% social_links %}</div>
       {% endif %}
       <!-- Navbar Toggle -->
       <button
-        class="navbar-toggler collapsed ml-auto"
+        class="navbar-toggler collapsed"
         type="button"
         data-toggle="collapse"
         data-target="#navbarNav"
@@ -117,25 +108,29 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
-              </button>
-            </li>
-          {% endif %}
-          {% if site.enable_darkmode %}
-            <!-- Toogle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
-              </button>
-            </li>
-          {% endif %}
         </ul>
+      </div>
+      <div class="nav-tools">
+        {% if site.search_enabled %}
+          <button type="button" id="search-toggle" aria-label="Search" title="Search" onclick="openSearchModal()">
+            <span class="nav-link">Ctrl K <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+          </button>
+        {% endif %}
+        {% if site.enable_darkmode %}
+          <button type="button" id="light-toggle" title="Change theme" aria-label="Change theme">
+            <svg id="light-toggle-system" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+            </svg>
+            <svg id="light-toggle-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/>
+            </svg>
+            <svg id="light-toggle-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/>
+            </svg>
+          </button>
+        {% endif %}
       </div>
     </div>
   </nav>

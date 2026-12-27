@@ -8,17 +8,18 @@ subtitle: >
 profile:
   align: right
   image: personal_pic.png
+  image_alt: Pencil sketch of a smiling cat
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>The Chinese University of Hong Kong</p>
     <p>MSc in Information Engineering & AI</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+social: true # shows contact links with the profile
 
 announcements:
   enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
+  scrollable: false
   limit: 5 # leave blank to include all the news in the `_news` folder
 ---
 

@@ -16,8 +16,18 @@ let setThemeSetting = (themeSetting) => {
   applyTheme();
 };
 
+let updateThemeLabel = () => {
+  const toggle = document.getElementById("light-toggle");
+  if (toggle) {
+    const label = `Change theme (currently ${determineThemeSetting()})`;
+    toggle.title = label;
+    toggle.setAttribute("aria-label", label);
+  }
+};
+
 let applyTheme = () => {
   const theme = determineComputedTheme();
+  updateThemeLabel();
   transTheme();
   document.documentElement.setAttribute("data-theme", theme);
   setHighlight(theme);
@@ -70,6 +80,7 @@ let initTheme = () => {
   setThemeSetting(determineThemeSetting());
 
   document.addEventListener("DOMContentLoaded", () => {
+    updateThemeLabel();
     document.getElementById("light-toggle").addEventListener("click", toggleThemeSetting);
   });
 
