@@ -1,0 +1,54 @@
+name: Audience statistics
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/audience.yml", "bin/update_audience.rb", "_config.yml"]
+  pull_request:
+    paths: [".github/workflows/audience.yml", "bin/*audience*.rb", "assets/json/audience-map.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: ruby bin/test_audience.rb
+
+  sync:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: audience-statistics
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Read country aggregates
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          mkdir snapshot
+          ruby bin/update_audience.rb snapshot/visits.json
+      - name: Publish only the validated snapshot
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: audience-data
+          folder: snapshot
+          commit-message: "chore: refresh audience statistics"

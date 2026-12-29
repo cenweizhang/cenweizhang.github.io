@@ -1,0 +1,76 @@
+<section
+  id="audience"
+  hidden
+  data-map="{{ '/assets/json/audience-map.json' | relative_url | bust_file_cache }}"
+  data-stats="https://raw.githubusercontent.com/cenweizhang/cenweizhang.github.io/audience-data/visits.json"
+  data-backup="https://cdn.jsdelivr.net/gh/cenweizhang/cenweizhang.github.io@audience-data/visits.json"
+  aria-labelledby="audience-title"
+>
+  <div class="aud-head">
+    <div class="aud-title">
+      <div class="aud-label">
+        <svg width="17" height="19" aria-hidden="true" viewBox="-10 -10 20 20" fill="currentColor">
+          <path d="M0-10C1.2-2.5 2-1.2 9 0C2 1.1 1 2.5 0 10C-1.2 2.5-2 1-9 0C-2-1.1-1-2.5 0-10Z"/><circle cx="7" cy="-7" r="1.4"/>
+        </svg>
+        Audience
+      </div>
+      <h2 id="audience-title">Visitors around the <em>world</em></h2>
+    </div>
+    <dl class="totals">
+      <div>
+        <dt>Countries &amp; regions</dt>
+        <dd id="regions">–</dd>
+      </div>
+      <div>
+        <dt>Page views</dt>
+        <dd id="views">–</dd>
+      </div>
+    </dl>
+  </div>
+  <div id="sky" role="group" aria-label="World map of page views" aria-describedby="map-help">
+    <canvas id="land" aria-hidden="true"></canvas>
+    <div id="marks"></div>
+    <div id="readout" aria-hidden="true" hidden><b></b><span></span></div>
+    <span id="map-help" class="sr-only"
+      >Choose a star to show its page views. Use arrow keys to move between locations, Escape to clear, or open the list of all regions.</span
+    >
+  </div>
+  <div class="aud-controls">
+    <div class="actions">
+      <div class="windows" role="group" aria-label="Time range">
+        <button type="button" data-period="7" aria-pressed="false">7 days</button>
+        <button type="button" data-period="30" aria-pressed="false">30 days</button>
+        <button type="button" data-period="all" aria-pressed="true">All time</button>
+      </div>
+      <button type="button" class="list-toggle" aria-haspopup="dialog">
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          width="17"
+          height="17"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <path d="M7 5h10M7 10h10M7 15h10M2 5h.35M2 10h.35M2 15h.35"/>
+        </svg>
+        View list
+      </button>
+    </div>
+    <time class="aud-updated"></time>
+  </div>
+  <div id="live-status" aria-live="polite" class="sr-only"></div>
+  <dialog id="locations" aria-labelledby="list-title">
+    <div class="dialog-title">
+      <h3 id="list-title">Countries &amp; regions</h3>
+      <button type="button" class="close-modal" aria-label="Close list">&#215;</button>
+    </div>
+    <div class="dialog-top">
+      <input id="filter" type="search" placeholder="Find a country or region" autocomplete="off" aria-label="Filter regions"
+      ><span id="selection-label"></span>
+    </div>
+    <div id="location-list"></div>
+  </dialog>
+</section>
+<script defer src="{{ '/assets/js/audience.js' | relative_url | bust_file_cache }}"></script>

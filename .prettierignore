@@ -10,3 +10,4 @@ _site/
 .jekyll-cache/
 node_modules/
 vendor/
+assets/json/audience-map.json
