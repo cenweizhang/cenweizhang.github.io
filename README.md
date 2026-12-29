@@ -33,4 +33,6 @@ AI contributors should start with [AGENTS.md](AGENTS.md).
 
 The production site counts page views on the configured origin using the public `goatcounter_code` in `_config.yml`. Only the homepage displays the map. Store `GOATCOUNTER_TOKEN` in GitHub Actions repository secrets with **Read statistics** permission. Keep the token out of the site configuration.
 
-[Audience statistics](.github/workflows/audience.yml) runs on the initial merge and hourly, or manually on `main` from Actions. It publishes only a timestamp, page views and country or region totals for 7 days, 30 days and all time to `audience-data/visits.json` (the `audience-data` branch). The map loads that public file from GitHub with a jsDelivr fallback. A failed sync leaves the previous snapshot in place. The section stays hidden until the first successful sync.
+[Audience statistics](.github/workflows/audience.yml) runs hourly, when the sync code or configuration changes on `main`, or manually from Actions on `main`. It publishes a timestamp, page views and country or region totals for 7 days, 30 days and all time to `visits.json` on the `audience-data` branch. The map loads this public file from GitHub with a jsDelivr fallback.
+
+If GoatCounter returns HTTP 404, 408, 429 or a server error, or a request times out, the sync retries that request after 5, 20 and 60 seconds. If a request still fails, Actions reports the failure and skips publication. The last successful counts and timestamp stay available until the next successful sync. The map stays hidden until the first snapshot is available.
