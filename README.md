@@ -28,3 +28,9 @@ bundle exec jekyll serve
 Open `http://localhost:4000`. The production build and formatting check run through GitHub Actions. The deployment workflow publishes the generated site to `gh-pages` after a successful build on `main`.
 
 AI contributors should start with [AGENTS.md](AGENTS.md).
+
+## Audience map
+
+The production site counts page views on the configured origin using the public `goatcounter_code` in `_config.yml`. Only the homepage displays the map. Store `GOATCOUNTER_TOKEN` in GitHub Actions repository secrets with **Read statistics** permission. Keep the token out of the site configuration.
+
+[Audience statistics](.github/workflows/audience.yml) runs on the initial merge and hourly, or manually on `main` from Actions. It publishes only a timestamp, page views and country or region totals for 7 days, 30 days and all time to `audience-data/visits.json` (the `audience-data` branch). The map loads that public file from GitHub with a jsDelivr fallback. A failed sync leaves the previous snapshot in place. The section stays hidden until the first successful sync.

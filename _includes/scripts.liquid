@@ -57,3 +57,25 @@
   <script src="{{ '/assets/js/search-data.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/shortcut-key.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+
+{% if jekyll.environment == 'production' and site.goatcounter_code %}
+  <!-- Only the canonical site records views. Preview builds and local copies stay offline. -->
+  <script>
+    if (location.origin === {{ site.url | jsonify }} && window.top === window.self) {
+      const tracker = document.createElement('script');
+      tracker.src = 'https://gc.zgo.at/count.js';
+      tracker.dataset.goatcounter = 'https://{{ site.goatcounter_code }}.goatcounter.com/count';
+      tracker.dataset.goatcounterSettings = '{"no_onload":true}';
+      tracker.onload = function () {
+        function recordView() {
+          if (document.visibilityState !== 'visible') return;
+          document.removeEventListener('visibilitychange', recordView);
+          window.goatcounter?.count?.({ path: location.pathname, no_session: true });
+        }
+        document.addEventListener('visibilitychange', recordView);
+        recordView();
+      };
+      document.head.appendChild(tracker);
+    }
+  </script>
+{% endif %}
